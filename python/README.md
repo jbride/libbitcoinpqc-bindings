@@ -1,6 +1,10 @@
 # Python Bindings for libbitcoinpqc
 
-Python bindings for the [libbitcoinpqc](https://github.com/cryptoquick/libbitcoinpqc) C library — the three BIP 360 (P2MR) tapscript signature algorithms: secp256k1 Schnorr (BIP 340), ML-DSA-44, and SLH-DSA-SHA2-128s. See [BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki).
+Python bindings for the [libbitcoinpqc](https://github.com/cryptoquick/libbitcoinpqc) C library. The signature API is secp256k1 Schnorr (BIP 340), ML-DSA-44, and SLH-DSA-SHA2-128s, for applications and for a possible later signature BIP.
+
+[BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) is the Pay-to-Merkle-Root output: SegWit version 2, no key-path spend. It does not specify these signature algorithms. See the [repository README](../README.md#p2mr-bip-360).
+
+SHAKE-128s keys and signatures are not SHA2-128s material. Re-keying is required. See Breaking Changes below.
 
 ## Supported Algorithms
 

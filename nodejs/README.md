@@ -1,13 +1,17 @@
 # BitcoinPQC - NodeJS TypeScript Bindings
 
-TypeScript bindings for the [libbitcoinpqc](https://github.com/cryptoquick/libbitcoinpqc) library — the three BIP 360 (P2MR) tapscript signature algorithms: secp256k1 Schnorr (BIP 340), ML-DSA-44, and SLH-DSA-SHA2-128s. See [BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki).
+TypeScript bindings for the [libbitcoinpqc](https://github.com/cryptoquick/libbitcoinpqc) library. The signature API is secp256k1 Schnorr (BIP 340), ML-DSA-44, and SLH-DSA-SHA2-128s, for applications and for a possible later signature BIP.
+
+[BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) is the Pay-to-Merkle-Root output: SegWit version 2, no key-path spend. It does not specify these signature algorithms. See the [repository README](../README.md#p2mr-bip-360).
+
+SHAKE-128s keys and signatures are not SHA2-128s material. Re-keying is required. See Breaking Changes below.
 
 ## Features
 
 - Full TypeScript support with typings
 - Clean, ergonomic API
 - Compatible with Node.js 16+
-- All three BIP 360 tapscript algorithms:
+- Signature algorithms:
   - SECP256K1_SCHNORR (BIP-340 Schnorr)
   - ML-DSA-44 (CRYSTALS-Dilithium)
   - SLH-DSA-SHA2-128s (SPHINCS+)
@@ -176,9 +180,9 @@ Verify a signature using the specified public key. Throws a `PqcError` if verifi
 - The implementations are based on reference code from the NIST PQC standardization process and are not production-hardened.
 - Care should be taken to securely manage secret keys in applications.
 
-## BIP 360 / P2MR compliance
+## BIP 360 and the signature API
 
-TypeScript bindings for the tapscript signature overloads specified in [BIP 360 (P2MR)](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki).
+BIP 360 is the P2MR output (SegWit version 2, no key-path spend). These bindings are a separate signature implementation: secp256k1 Schnorr, ML-DSA-44, and SLH-DSA-SHA2-128s.
 
 ## License
 
