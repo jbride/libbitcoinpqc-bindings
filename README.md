@@ -1,6 +1,6 @@
 # libbitcoinpqc-bindings
 
-Language bindings (Rust, Python, Node.js, WASM) for the [libbitcoinpqc](https://github.com/cryptoquick/libbitcoinpqc) C library. [BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) defines P2MR tapscript signature overloads; this library implements all three:
+Language bindings (Rust, Python, Node.js, WASM) for the [libbitcoinpqc](https://github.com/cryptoquick/libbitcoinpqc) C library. These bindings implement the signature algorithms below for applications and for a possible later signature BIP. [BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) does not specify them.
 
 1. **secp256k1 Schnorr** (BIP-340): Classical elliptic-curve signatures with x-only public keys.
 2. **ML-DSA-44** (formerly CRYSTALS-Dilithium): A lattice-based scheme from the NIST PQC standardization.
@@ -8,9 +8,15 @@ Language bindings (Rust, Python, Node.js, WASM) for the [libbitcoinpqc](https://
 
 The two post-quantum algorithms (ML-DSA-44 and SLH-DSA-SHA2-128s) are FIPS-certified, which should help with future native hardware support.
 
+SHAKE-128s keys and signatures are not SHA2-128s material. Re-keying is required. See Breaking Changes below.
+
 ## P2MR (BIP 360)
 
-[P2MR](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) (Pay-to-Merkle-Root) is the output and tapscript framework in BIP 360. This library supplies the signature primitives for its script-path spends — classical secp256k1 Schnorr plus optional post-quantum schemes. That is separate from broader Bitcoin post-quantum migration work; BIP 360 is specifically about P2MR tapscript overloads.
+[BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) is Pay-to-Merkle-Root (version 0.12.1): a SegWit version 2 output with no key-path spend. The witness program is the 32-byte Merkle root of the script tree. The BIP says: "While this proposal does not include the introduction of post-quantum signature schemes, we think it's worth commenting on security considerations related to this possibility."
+
+P2MR construction data in this repo covers that script-tree output (merkle root, `scriptPubKey`, address, control block). See [Test vectors](#test-vectors).
+
+That sentence is from bitcoin/bips commit [`13283d7a644ba8e98efe41b937e921aa25328352`](https://github.com/bitcoin/bips/commit/13283d7a644ba8e98efe41b937e921aa25328352).
 
 ## Features
 
@@ -54,9 +60,9 @@ Phase 2 renames SLH-DSA bindings from SHAKE-128s to SHA2-128s. Update identifier
 - The implementations are based on reference code from the NIST PQC standardization process and are not production-hardened.
 - Care should be taken to securely manage secret keys in applications.
 
-## BIP 360 / P2MR compliance
+## BIP 360 and the signature API
 
-This library implements the three tapscript `OP_CHECKSIG` overloads specified in [BIP 360 (P2MR)](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki), with the parameter sets named in the BIP.
+BIP 360 is the P2MR output (SegWit version 2, no key-path spend). This library's signature API is separate: secp256k1 Schnorr, ML-DSA-44, and SLH-DSA-SHA2-128s, for applications and for a possible later signature BIP.
 
 ## License
 

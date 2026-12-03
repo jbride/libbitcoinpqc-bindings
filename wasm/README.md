@@ -1,6 +1,8 @@
 bitcoinpqc
 
-WebAssembly build of libbitcoinpqc for browser and Node.js — the three BIP 360 (P2MR) tapscript signature algorithms (classical secp256k1 Schnorr plus two post-quantum options).
+WebAssembly build of libbitcoinpqc for browser and Node.js. The signature API is secp256k1 Schnorr, ML-DSA-44, and SLH-DSA-SHA2-128s, for applications and for a possible later signature BIP. [BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) is the Pay-to-Merkle-Root output (SegWit version 2, no key-path spend) and does not specify these algorithms.
+
+SHAKE-128s keys and signatures are not SHA2-128s material. Re-keying is required. See Breaking Changes below.
 
 ## 1. Features
 

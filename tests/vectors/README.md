@@ -1,9 +1,12 @@
 # Signature algorithm test vectors
 
-This directory holds the known-good **sign and verify** test data for the
-signature algorithms used with BIP 360 tapscript: BIP-340 Schnorr, ML-DSA-44,
-and SLH-DSA-SHA2-128s. Rust, Python, Node, WASM, and the C library
-(`libbitcoinpqc`) all exercise these values in their tests.
+This directory holds the known-good **sign and verify** test data for this
+library's signature algorithms: BIP-340 Schnorr, ML-DSA-44, and
+SLH-DSA-SHA2-128s. That signature API is for applications and for a possible
+later signature BIP. BIP 360 is the P2MR output (SegWit version 2, no
+key-path spend) and does not specify these algorithms. Rust, Python, Node,
+WASM, and the C library (`libbitcoinpqc`) all exercise these values in their
+tests.
 
 This is a different concern from **P2MR construction** (building a script tree,
 merkle root, address, and control blocks). Construction fixtures live under

@@ -195,7 +195,7 @@ Docs after publish:
 
 **BIPs paste (correct owner):**
 
-> Algorithm integration tests and golden vectors for BIP 360 tapscript signature algorithms (secp256k1 Schnorr, ML-DSA-44, SLH-DSA-SHA2-128s), plus P2MR construction e2e, live in [jbride/libbitcoinpqc-bindings `tests/vectors/`](https://github.com/jbride/libbitcoinpqc-bindings/tree/main/tests/vectors) (path after merge to main).
+> Signature-algorithm tests and golden vectors (secp256k1 Schnorr, ML-DSA-44, SLH-DSA-SHA2-128s), plus P2MR construction e2e, live in [jbride/libbitcoinpqc-bindings `tests/vectors/`](https://github.com/jbride/libbitcoinpqc-bindings/tree/main/tests/vectors) (path after merge to main). BIP 360 is the P2MR output. The signature algorithms are a separate implementation for applications and for a possible later signature BIP.
 
 Tag `v0.4.1` if that matches how 0.4.0 was released.
 
