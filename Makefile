@@ -145,6 +145,11 @@ test-rust:
 	@echo -e "${BLUE}Running Rust tests...${NC}"
 	@$(CARGO) test $(if $(filter 0,$(DEBUG)),--release,)
 
+.PHONY: test-go
+test-go: c-lib
+	@echo -e "${BLUE}Running Go tests...${NC}"
+	@cd go && go test ./...
+
 # Benchmark targets
 .PHONY: sync-vectors
 sync-vectors:
@@ -253,6 +258,7 @@ help:
 	@echo -e "  ${GREEN}nodejs${NC}          - Build NodeJS bindings"
 	@echo -e "  ${GREEN}examples${NC}        - Build and run Rust examples"
 	@echo -e "  ${GREEN}tests${NC}           - Run Rust tests"
+	@echo -e "  ${GREEN}test-go${NC}         - Build the C library and run Go tests"
 	@echo -e "  ${GREEN}wasm-build${NC}      - Build wasm package (needs wasm-pack)"
 	@echo -e "  ${GREEN}wasm-test${NC}       - Run wasm integration tests (needs wasm-pack)"
 	@echo -e "  ${GREEN}sync-vectors${NC}    - Regenerate golden vectors from JSON fixtures"
