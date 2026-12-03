@@ -1,6 +1,6 @@
 # libbitcoinpqc-bindings
 
-Language bindings (Rust, Python, Node.js, WASM) for the [libbitcoinpqc](https://github.com/cryptoquick/libbitcoinpqc) C library. [BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) defines P2MR tapscript signature overloads; this library implements all three:
+Language bindings (Rust, Python, Node.js, WASM, Go) for the [libbitcoinpqc](https://github.com/cryptoquick/libbitcoinpqc) C library. [BIP 360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) defines P2MR tapscript signature overloads; this library implements all three:
 
 1. **secp256k1 Schnorr** (BIP-340): Classical elliptic-curve signatures with x-only public keys.
 2. **ML-DSA-44** (formerly CRYSTALS-Dilithium): A lattice-based scheme from the NIST PQC standardization.
@@ -19,6 +19,7 @@ The two post-quantum algorithms (ML-DSA-44 and SLH-DSA-SHA2-128s) are FIPS-certi
 - NodeJS TypeScript bindings with full type safety
 - Python bindings for easy integration
 - WASM builds for browser and Node.js (`bitcoinpqc/wasm`)
+- Go bindings via cgo (`go/`)
 - User-provided entropy (bring your own randomness)
 - Key generation, signing, and verification functions
 - Minimal dependencies
@@ -326,6 +327,45 @@ The TypeScript API provides a clean, modern interface:
 
 For more details, see the [NodeJS TypeScript bindings README](nodejs/README.md).
 
+## Go API Usage
+
+[Go bindings](go/README.md) for the same three algorithms. The package calls the C library through cgo. Build the submodule first; the Go module has no third-party dependencies.
+
+```bash
+git submodule update --init
+make c-lib
+cd go && go test ./...
+```
+
+```go
+import (
+    "crypto/rand"
+
+    "github.com/jbride/libbitcoinpqc-bindings/go/bitcoinpqc"
+)
+
+entropy := make([]byte, 128)
+if _, err := rand.Read(entropy); err != nil {
+    panic(err)
+}
+
+keypair, err := bitcoinpqc.GenerateKeyPair(bitcoinpqc.ML_DSA_44, entropy)
+if err != nil {
+    panic(err)
+}
+
+message := []byte("Message to sign")
+signature, err := bitcoinpqc.Sign(keypair.SecretKey, message)
+if err != nil {
+    panic(err)
+}
+if err := bitcoinpqc.Verify(keypair.PublicKey, message, signature); err != nil {
+    panic(err)
+}
+```
+
+`SECP256K1_SCHNORR` takes 32 bytes of caller entropy and signs a 32-byte BIP 340 message hash. `ML_DSA_44` and `SLH_DSA_SHA2_128S` take at least 128 bytes and sign the raw message. See [go/README.md](go/README.md) for the cgo include path and the static libraries that get linked.
+
 ## WASM API Usage
 
 Browser and Node.js WASM builds are published as [`bitcoinpqc/wasm`](https://www.npmjs.com/package/bitcoinpqc/wasm). The Emscripten high-level API covers all three algorithms with the same entropy rules as the native bindings.
@@ -354,7 +394,8 @@ under `tests/vectors/`) but they answer different questions.
 **Signature algorithms** (Schnorr, ML-DSA-44, SLH-DSA-SHA2-128s): known-good
 keys, messages, and signatures for sign/verify tests. You edit the JSON under
 `tests/vectors/fixtures/`; a script regenerates the Rust, Python, JavaScript,
-and C copies so every language sees the same bytes. Details:
+and C copies so every language sees the same bytes. The Go tests read those
+JSON files directly. Details:
 [`tests/vectors/README.md`](tests/vectors/README.md).
 
 **P2MR construction** (BIP 360): given a script tree, what merkle root,

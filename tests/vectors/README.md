@@ -22,10 +22,12 @@ not hand-edit the language-specific copies described below.
 
 ## Why there are also Rust / Python / JS / C files
 
-Each language’s tests prefer native constants (Rust `const` byte slices, Python
-modules, JavaScript modules, C headers with `static` arrays) rather than loading
-JSON at test time. So we keep those forms in the tree, but they are **produced
-by a script**, not maintained as a second independent set of fixtures.
+Rust, Python, JavaScript, and C tests prefer native constants (Rust `const`
+byte slices, Python modules, JavaScript modules, C headers with `static`
+arrays) rather than loading JSON at test time. So we keep those forms in the
+tree, but they are **produced by a script**, not maintained as a second
+independent set of fixtures. Go tests read `fixtures/` at test time and
+have no generated copy.
 
 [`scripts/sync-golden-vectors.py`](../../scripts/sync-golden-vectors.py) reads
 the JSON under `fixtures/` and rewrites:
